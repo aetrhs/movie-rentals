@@ -1,0 +1,46 @@
+version: "2.2"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  movie-service:
+    build: ./movie-service
+    ports:
+      - "8081:8080"
+    environment:
+      - SERVER_PORT=8080
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      mysql:
+        condition: service_healthy
+    
+  rent-service:
+    build: ./rent-service
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVER_PORT=8080
+      - MOVIE_SERVICE_URL=http://movie-service:8080
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      mysql:
+        condition: service_healthy
+      movie-service:
+        condition: service_started
+
+volumes:
+  mysql-data:
