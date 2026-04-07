@@ -1,10 +1,10 @@
-insert into movies(title, genre, release_year, availability) values ('Interstellar', 'Sci-fi', 2014, TRUE);
+insert into movies(title, genre, release_year, availability) values ('Interstellar', 'Sci-fi', 2014, FALSE);
 insert into movies(title, genre, release_year, availability) values ('Project Hail Mary', 'Sci-fi', 2026, TRUE);
 insert into movies(title, genre, release_year, availability) values ('The Holdovers', 'Drama', 2023, TRUE);
-insert into movies(title, genre, release_year, availability) values ('Knives Out', 'Mystery', 2019, TRUE);
+insert into movies(title, genre, release_year, availability) values ('Knives Out', 'Mystery', 2019, FALSE);
 insert into movies(title, genre, release_year, availability) values ('Gone Girl', 'Mystery', 2014, TRUE);
-insert into movies(title, genre, release_year, availability) values ('Longlegs', 'Horror', 2024, TRUE);
-insert into movies(title, genre, release_year, availability) values ('The Wailing', 'Horror', 2016, TRUE);
-insert into movies(title, genre, release_year, availability) values ('Shutter Island', 'Mystery', 2010, TRUE);
+insert into movies(title, genre, release_year, availability) values ('Longlegs', 'Horror', 2024, FALSE);
+insert into movies(title, genre, release_year, availability) values ('The Wailing', 'Horror', 2016, FALSE);
+insert into movies(title, genre, release_year, availability) values ('Shutter Island', 'Mystery', 2010, FALSE);
 insert into movies(title, genre, release_year, availability) values ('Emma', 'Romance', 2020, TRUE);
-insert into movies(title, genre, release_year, availability) values ('Pride and Prejudice', 'Romance', 2005, TRUE);
+insert into movies(title, genre, release_year, availability) values ('Pride and Prejudice', 'Romance', 2005, FALSE);

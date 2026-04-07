@@ -1,10 +1,10 @@
 insert into rentals (cust_name, movie_id, rental_date, status) values ('Anis', 2, '2026-01-30', 'RETURNED');
 insert into rentals (cust_name, movie_id, rental_date, status) values ('Sara', 4, '2026-03-02', 'ACTIVE');
-insert into rentals (cust_name, movie_id, rental_date, status) values ('Tom', 1, '2026-02-25', 'ACTIVE');
+insert into rentals (cust_name, movie_id, rental_date, status) values ('Tom Smith', 1, '2026-02-25', 'ACTIVE');
 insert into rentals (cust_name, movie_id, rental_date, status) values ('Dave', 8, '2026-02-18', 'ACTIVE');
 insert into rentals (cust_name, movie_id, rental_date, status) values ('Alice', 5, '2025-12-31', 'RETURNED');
-insert into rentals (cust_name, movie_id, rental_date, status) values ('Steve', 5, '2026-01-21', 'RETURNED');
+insert into rentals (cust_name, movie_id, rental_date, status) values ('Steve R.', 5, '2026-01-21', 'RETURNED');
 insert into rentals (cust_name, movie_id, rental_date, status) values ('Mawar', 2, '2026-03-22', 'ACTIVE');
-insert into rentals (cust_name, movie_id, rental_date, status) values ('Nik', 7, '2026-03-05', 'ACTIVE');
+insert into rentals (cust_name, movie_id, rental_date, status) values ('Nina Park', 7, '2026-03-05', 'ACTIVE');
 insert into rentals (cust_name, movie_id, rental_date, status) values ('Mark', 10, '2026-03-13', 'ACTIVE');
 insert into rentals (cust_name, movie_id, rental_date, status) values ('Jenna', 6, '2026-02-19', 'ACTIVE');	

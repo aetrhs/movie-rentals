@@ -1,0 +1,167 @@
+body {
+  font-family: 'Optima', sans-serif;
+  background-color: #FDFDFF;
+  color: #393D3F;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  flex-direction: row;
+  background-color: #6F9283;
+  color: #fff;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.nav-icon {
+  height: 40px;
+  width: auto;
+}
+
+main {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 60px;
+  padding: 0 20px;
+}
+
+.main-table-div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 2;
+}
+
+.table-container {
+  width: 100%;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-bottom: 2px solid rgb(129, 129, 129);
+}
+
+td {
+  text-align: left;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+th {
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+.rental-table-header th {
+  background-color: #6F9283;
+}
+
+.movie-table-header th {
+  background-color: #8D9F87;
+}
+
+.main-form-div {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  flex:1;
+  padding: 40px 10px;
+}
+
+.card {
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.card h3 {
+  text-align: center;
+  padding-top: 0;
+}
+
+#addFormDiv {
+  background-color: #8D9F87;
+}
+
+#editFormDiv {
+  background-color: #6F9283;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input,select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.refresh-div button {
+  margin-bottom: 10px;
+}
+.refresh-div p {
+  margin-top: 0px;
+}
+button {
+  cursor: pointer;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn-div {
+  display: flex;
+  gap: 10px;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-add {
+  background-color: #000;
+  color: white;
+}
+
+.btn-add:hover {
+  background-color: gray;
+}
+
+.btn-edit {
+  background-color: #000;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: gray;
+}
+
+footer {
+  color: gray;
+  text-align: center;
+}

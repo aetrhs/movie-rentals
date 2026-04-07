@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -20,6 +22,7 @@ import ie.tus.eng.movie.repository.MovieRepository;
 
 @RestController
 @RequestMapping("/movies")
+@CrossOrigin(origins = "*")
 public class MovieController {
 	private final MovieRepository repository;
 
@@ -69,9 +72,9 @@ public class MovieController {
 		repository.deleteAll();
 		return ResponseEntity.noContent().build();
 	}
-	
+
 	@PutMapping("/{movieId}")
-	public ResponseEntity<Movie> editMovie(@PathVariable Long movieId, @RequestBody Movie movie){
+	public ResponseEntity<Movie> editMovie(@PathVariable Long movieId, @RequestBody Movie movie) {
 		if (repository.findById(movieId).isPresent()) {
 			movie.setMovieId(movieId);
 			repository.saveAndFlush(movie);
@@ -81,6 +84,18 @@ public class MovieController {
 			return ResponseEntity.notFound().build();
 		}
 	}
-	
-	
+
+	@PutMapping("/{id}/availability")
+	public ResponseEntity<Void> updateAvailability(@PathVariable Long id, @RequestParam boolean status) {
+		if (repository.findById(id).isPresent()) {
+			Movie movie = repository.findById(id).get();
+			movie.setAvailability(status);
+			repository.saveAndFlush(movie);
+			System.out.println("status edited!");
+			return ResponseEntity.ok().build();
+		} else {
+			return ResponseEntity.notFound().build();
+		}
+	}
+
 }

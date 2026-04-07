@@ -1,9 +1,90 @@
 <html>
 <head>
-	<title>Getting Started: Serving Web Content</title> 
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>Rent a Movie</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-	<h2>Hello</h2>
+  <nav>
+    <h2>Rent a Movie</h2>
+  </nav>
+  <main>
+    <div class="main-table-div">
+      <pre id="rentalInfo" style="display:none;"></pre>
+      <pre id="moviesInfo" style="display:none;"></pre>
+      <div class="table-container">
+        <h3>All Movie Rentals</h3>
+        <div id="rentalTable"></div>
+      </div>
+
+      <div class="refresh-div">
+        <button type="button" onclick="fetchRentalInfo()">Refresh Rentals</button>
+        <p>Status: <span id="rentalStatusDisplay">Loading</span></p>
+        <p>ETag: <span id="rentalEtagDisplay">None</span></p>
+      </div>
+
+      <div class="table-container">
+        <h3>All Movies</h3>
+        <div id="movieTable"></div>
+      </div>
+    </div>
+
+    <div class="main-form-div">
+      <div id="addFormDiv" class="card">
+        <h3>Add a New Movie Rental</h3>
+        <form id="addRentalForm" onsubmit="addRental(event)">
+          <label for="custName">Customer Name:</label>
+          <input type="text" id="custName" name="custName" required>
+
+          <label for="movieId">Movie ID:</label>
+          <input type="text" id="movieId" name="movieId" required>
+
+          <label for="rentalDate">Rental Date:</label>
+          <input type="date" id="rentalDate" name="rentalDate" required>
+
+          <input type="hidden" id="rentalStatus" name="rentalStatus" value="ACTIVE">
+
+          <div class="btn-div">
+            <button type="submit" class="btn-add">Add Rental</button>
+            <span id="addRentalStatus" style="color: white; font-weight: bold;"></span>
+          </div>
+        </form>
+      </div>
+
+      <div id="editFormDiv" class="card">
+        <h3>Edit Rental Details</h3>
+        <form id="editRentalForm" onsubmit="editRental(event)">
+          <label>Rental ID: </label>
+          <input type="text" id="editRentalId" name="editRentalId" required>
+
+          <label for="editCustName">Customer Name:</label>
+          <input type="text" id="editCustName" name="editCustName" required>
+
+          <label>Movie ID:</label>
+          <input type="text" id="editMovieId" name="editMovieId" required>
+
+          <label for="editRentalDate">Rental Date:</label>
+          <input type="date" id="editRentalDate" name="editRentalDate" required>
+
+          <label for="editStatus">Status:</label>
+          <select id="editStatus">
+            <option value="ACTIVE">Active</option>
+            <option value="RETURNED">Returned</option>
+          </select>
+
+          <div class="btn-div">
+            <button type="submit" class="btn-edit">Update Rental</button>
+            <button type="reset">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <hr>
+  <footer>
+    <p> © Service Oriented Architecture Project by Nurul Huda </p>
+  </footer>
+  <script src="main.js"></script>
 </body>
 </html>
